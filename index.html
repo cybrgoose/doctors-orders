@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Glass a Day</title>
+<meta name="claude:search" content="A Glass a Day, a quick wine pairing guide for Dad. Nine wines in swipeable rows of cards grouped as reds, whites, and bubbly and sweet, with a dropdown to show one group. Each card lists a cheese, meat, spread and cracker, a plain explanation of why they go together, and what to enhance or contrast it with. The title is styled like a prescription label that links to the Read Before Pouring cheat sheet. Dark oxblood and brass look with serif type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140c0e;--card:#1d1215;--line:#3a2a2c;--ink:#efe6d6;--soft:#b3a594;--acc:#b89b6a;--wine:#5e1a26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,.track:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,18px)}
+.small{font-size:14px;color:var(--soft);margin:0}
+.small a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+body{background:var(--bg)}
+.rx{background:#f3ead8;color:#2a1a1c;font-family:"EB Garamond",Georgia,serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rx-top{background:var(--wine);color:#f3ead8}
+.rx-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;font-size:16px;letter-spacing:.04em}
+.rx-top b{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-style:italic;font-weight:600;letter-spacing:0}
+.rx-body{padding-block:22px 18px;display:grid;gap:12px}
+.rx-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:17px;color:#5a4446;border-bottom:1px dashed #c9b9a0;padding-bottom:10px}
+.rx h1{font-size:clamp(44px,8vw,84px);color:#2a1a1c}
+.rx .dir{font-size:clamp(20px,2.4vw,24px);margin:0}
+.rx .dir span{display:block;font-size:14px;color:#5a4446;text-transform:uppercase;letter-spacing:.08em}
+.rx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid #2a1a1c;padding-top:8px;font-size:17px}
+.rx-foot a{color:var(--wine);font-weight:600;font-size:19px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.rx-foot a:focus-visible{outline-color:var(--wine)}
+.pick{margin-top:34px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pick label{font-weight:600}
+.pick select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:0 40px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b89b6a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+</style>
+<header class="rx">
+ <div class="rx-top"><div class="wrap"><b>Rx</b><span>Filled 12/25/2026</span></div></div>
+ <div class="wrap rx-body">
+  <div class="rx-row"><span>Patient: Dad</span><span>Prescribed by: Dr. Gus</span></div>
+  <h1>A Glass a Day</h1>
+  <p class="dir"><span>Directions</span>Take one glass of wine with food. Repeat as needed.</p>
+  <div class="rx-foot"><span>Refills: Unlimited</span><a href="chart.html">Read Before Pouring <span aria-hidden="true">&rarr;</span></a></div>
+ </div>
+</header>
+<div class="wrap pick">
+ <label for="show">Show</label>
+ <select id="show"><option value="">All wines</option></select>
+</div>
+
+<style>
+main{padding-bottom:56px}
+.group{margin-top:34px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ghead h2{font-size:28px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:16px;height:16px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(340px,86%);grid-template-rows:repeat(6,auto);column-gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.wine{grid-row:1/span 6;display:grid;grid-template-rows:subgrid;row-gap:12px;align-content:start;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;}
+.wine h3{font-size:22px}
+.notes{color:var(--soft);font-style:italic;margin:-4px 0 0}
+.plate{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-block:1px solid var(--line);padding-block:12px}
+.plate dt{color:var(--acc);font-weight:600}
+.plate dd{margin:0}
+.lbl{font-weight:600;color:var(--acc)}
+.wine p{margin:2px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wine .small{align-self:end}
+</style>
+<main class="wrap" id="wines"></main>
+
+<script>
+{
+const VP=["VinePair","https://vinepair.com/articles/wine-cheese-pairing-infographic/"];
+const W=[
+ {g:"Reds",n:"Cabernet Sauvignon",t:"Blackcurrant, black cherry, cedar",c:"Aged gouda",m:"Smoked brisket, salami",s:"Fig or black cherry",k:"Rye or seeded",
+  y:"Cabernet has a lot of tannin, which makes your mouth feel dry. The fat in the meat and cheese softens that, so the wine tastes fruitier.",e:"Black pepper, rosemary, dark chocolate",x:"Salty aged cheese",src:[VP,["Wine.com","https://wine.com/content/landing/foodwinepairs"]]},
+ {g:"Reds",n:"Malbec",t:"Plum, blackberry, cocoa",c:"Aged cheddar",m:"Chorizo, grilled steak",s:"Blackberry",k:"Seeded or whole wheat",
+  y:"Malbec is a bold red, so it holds up to sharp cheddar and smoky, spicy meat.",e:"Smoked paprika, cumin, blackberry jam",x:"Sharp cheddar",src:[VP]},
+ {g:"Reds",n:"Rioja / Tempranillo",t:"Cherry, dried fig, leather, vanilla",c:"Manchego",m:"Jamón, chorizo",s:"Fig or quince",k:"Olive oil crackers",
+  y:"Both are from Spain and are often served together. The fat in the cheese softens the wine's tannin.",e:"Mushrooms, rosemary, fig, cured pork",x:"Nutty Manchego",src:[VP,["Wine with Seth","https://www.winewithseth.com/winewiki/manchego/"]]},
+ {g:"Reds",n:"Pinot Noir",t:"Cherry, raspberry, mushroom",c:"Brie",m:"Prosciutto, duck",s:"Cherry or raspberry",k:"Plain water crackers",
+  y:"Pinot Noir is a lighter red, so it won't overpower a mild cheese like Brie. The cherry spread matches the cherry flavor in the wine.",e:"Mushrooms, thyme, cherry spread",x:"Creamy Brie",src:[VP]},
+ {g:"Reds",n:"Beaujolais",t:"Red berries, cranberry",c:"Feta",m:"Turkey, pork",s:"Raspberry",k:"Pita chips",
+  y:"It's light and fruity, which is a nice contrast to salty, tangy feta.",e:"Cranberry, raspberry, roast turkey",x:"Salty feta",src:[VP]},
+ {g:"Whites",n:"Chardonnay",t:"Apple, butter, vanilla",c:"Gruyère",m:"Roast chicken, ham",s:"Apricot",k:"Buttery crackers",
+  y:"Chardonnay is rich and buttery, so it goes well with a nutty cheese and mild meat.",e:"Butter, cream sauces, roasted nuts",x:"Tart apricot spread",src:[VP]},
+ {g:"Whites",n:"Sauvignon Blanc",t:"Grapefruit, lime, cut grass",c:"Goat cheese",m:"Smoked salmon",s:"Pepper jelly",k:"Herb crackers",
+  y:"It's tart, so it cuts through creamy goat cheese and rich salmon, like a squeeze of lemon.",e:"Dill, basil, citrus",x:"Rich smoked salmon",src:[VP]},
+ {g:"Bubbly & sweet",n:"Prosecco / Sparkling",t:"Green apple, pear",c:"Parmesan",m:"Prosciutto",s:"Honey",k:"Breadsticks",
+  y:"The bubbles cut through the salt in the Parmesan and prosciutto.",e:"Pear, honey, fresh fruit",x:"Salty prosciutto",src:[VP]},
+ {g:"Bubbly & sweet",n:"Sauternes / Sweet white",t:"Honey, apricot, marmalade",c:"Roquefort (blue)",m:"Skip the meat",s:"Blackberry",k:"Walnut or fruit-and-nut crisps",
+  y:"Sweet wine and salty blue cheese balance each other out, like salted caramel.",e:"Honey, dried apricot, walnuts",x:"Salty blue cheese",src:[VP]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=a=>'<p class="small">Source'+(a.length>1?"s":"")+': '+a.map(([n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>').join(", ")+'</p>';
+const card=x=>'<article class="wine"><h3>'+esc(x.n)+'</h3><p class="notes">'+esc(x.t)+'</p>'
+ +'<dl class="plate"><dt>Cheese</dt><dd>'+esc(x.c)+'</dd><dt>Meat</dt><dd>'+esc(x.m)+'</dd><dt>Spread</dt><dd>'+esc(x.s)+'</dd><dt>Cracker</dt><dd>'+esc(x.k)+'</dd></dl>'
+ +'<div><div class="lbl">Why they go together</div><p>'+esc(x.y)+'</p></div>'
+ +'<div class="two"><div><div class="lbl">Enhance with</div><p>'+esc(x.e)+'</p></div><div><div class="lbl">Contrast with</div><p>'+esc(x.x)+'</p></div></div>'
+ +src(x.src)+'</article>';
+const arrow=d=>'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(d<0?"M10 2L4 8l6 6":"M6 2l6 6-6 6")+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const G=[...new Set(W.map(x=>x.g))];
+const main=document.getElementById("wines"),show=document.getElementById("show");
+show.innerHTML+=G.map(g=>'<option>'+esc(g)+'</option>').join("");
+main.innerHTML=G.map((g,i)=>'<section class="group" data-g="'+esc(g)+'" aria-labelledby="g'+i+'"><div class="ghead"><h2 id="g'+i+'">'+esc(g)+'</h2><div class="arrows"><button data-d="-1" aria-label="Previous '+esc(g)+'">'+arrow(-1)+'</button><button data-d="1" aria-label="More '+esc(g)+'">'+arrow(1)+'</button></div></div><div class="track" tabindex="0" aria-label="'+esc(g)+', swipe for more">'+W.filter(x=>x.g===g).map(card).join("")+'</div></section>').join("");
+const sync=s=>{const t=s.querySelector(".track"),[p,n]=s.querySelectorAll(".arrows button");p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;s.querySelector(".arrows").hidden=t.scrollWidth<=t.clientWidth+4};
+main.querySelectorAll(".group").forEach(s=>{
+ const t=s.querySelector(".track");
+ s.querySelectorAll(".arrows button").forEach(b=>b.addEventListener("click",()=>{const w=t.querySelector(".wine").offsetWidth+16;t.scrollBy({left:w*+b.dataset.d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}));
+ t.addEventListener("scroll",()=>sync(s),{passive:true});sync(s);
+});
+addEventListener("resize",()=>main.querySelectorAll(".group").forEach(sync));
+show.addEventListener("change",()=>{main.querySelectorAll(".group").forEach(s=>{s.hidden=!!show.value&&s.dataset.g!==show.value;if(!s.hidden)sync(s)})});
+}
+</script>
+</body>
+</html>

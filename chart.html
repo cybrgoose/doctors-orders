@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Before Pouring · A Glass a Day</title>
+<meta name="claude:search" content="Two wine pairing tables with filters. One pairs by what the wine is like (tannic, acidic, sweet, bubbly, full-bodied): what to pair it with, why, and what to avoid. The other lists each wine's flavor notes and what to enhance or contrast them with. Filter by kind of wine, by wine, or by what you're eating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140c0e;--card:#1d1215;--line:#3a2a2c;--ink:#efe6d6;--soft:#b3a594;--acc:#b89b6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(36px,6vw,54px)}
+h2{font-size:clamp(26px,3.5vw,32px);margin-top:44px}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,18px)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:24px}
+.rx{background:#f3ead8;color:#2a1a1c;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rx-top{background:#5e1a26;color:#f3ead8}
+.rx-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;font-size:16px;letter-spacing:.04em}
+.rx-top b{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-style:italic;font-weight:600;letter-spacing:0}
+.rx-body{padding-block:10px 26px;display:grid;gap:12px;justify-items:start}
+.rx h1{color:#2a1a1c}
+.rx .back{color:#5e1a26;margin-top:0}
+.rx a:focus-visible{outline-color:#5e1a26}
+.dose{width:100%;max-width:640px;border:2px solid #2a1a1c;border-radius:4px;padding:14px 18px;background:#fbf6ea}
+.dose-h{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#5e1a26;font-weight:600;border-bottom:1px dashed #c9b9a0;padding-bottom:6px}
+.dose ol{margin:10px 0 0;padding-left:22px;display:grid;gap:4px;font-size:20px}
+.dose .srcline{color:#5a4446}
+
+.srcline{font-size:15px;color:var(--soft);margin:10px 0 0}
+.srcline a{color:inherit}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:24px}
+.filters label{display:grid;gap:4px;font-weight:600;font-size:17px}
+select{font:inherit;font-weight:400;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:0 40px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b89b6a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;width:100%}
+.clear{min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:inherit;cursor:pointer}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--soft);font-style:italic;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{text-align:left;font-weight:600;color:var(--acc);font-size:16px;padding:10px 12px;border-bottom:1px solid var(--acc)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+td small{display:block;font-weight:400;font-style:italic;color:var(--soft);font-size:16px;margin-top:2px}
+.none{color:var(--soft);padding:16px 0;margin:0}
+@media(max-width:760px){
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}
+ td{display:grid;grid-template-columns:120px 1fr;gap:10px;border:0;padding:3px 0}
+ td::before{content:attr(data-l);color:var(--acc);font-weight:600;font-size:16px}
+ td:first-child{display:block;font-size:21px;padding-bottom:6px}
+ td:first-child::before{content:none}
+}
+.small{font-size:15px;color:var(--soft);margin:32px 0 56px}
+.small a{color:inherit}
+</style>
+</head>
+<body>
+<header class="rx">
+ <div class="rx-top"><div class="wrap"><b>Rx</b><span>Patient information</span></div></div>
+ <div class="wrap rx-body">
+  <a class="back" href="index.html"><span aria-hidden="true">&larr;</span> Back to the wines</a>
+  <h1>Read Before Pouring</h1>
+  <div class="dose">
+   <div class="dose-h">Directions for use</div>
+   <ol>
+    <li>Strong cheese, strong wine. Mild cheese, lighter wine.</li>
+    <li>Sweet jam goes best with a salty, aged cheese.</li>
+   </ol>
+   <p class="srcline">Sources: <a href="https://winefolly.com/tips/wine-cheese-pairing-ideas" target="_blank" rel="noopener">Wine Folly</a>, <a href="https://www.cliffamily.com/blogs/entertaining/how-to-build-a-wine-cheese-jam-board" target="_blank" rel="noopener">Clif Family</a></p>
+  </div>
+ </div>
+</header>
+<div class="wrap">
+ <div class="filters">
+  <label for="fs">Kind of wine<select id="fs"></select></label>
+  <label for="fw">Wine<select id="fw"></select></label>
+  <label for="ff">What you're eating<select id="ff"></select></label>
+  <button class="clear" id="clear" hidden>Clear</button>
+ </div>
+</div>
+<main class="wrap">
+ <h2>By what the wine is like</h2>
+ <table>
+  <thead><tr><th scope="col">If the wine is</th><th scope="col">Pair it with</th><th scope="col">Why</th><th scope="col">Avoid</th></tr></thead>
+  <tbody id="t1"></tbody>
+ </table>
+ <p class="none" id="n1" hidden>Nothing here matches those filters.</p>
+
+ <h2>By flavor notes</h2>
+ <table>
+  <thead><tr><th scope="col">Wine</th><th scope="col">What you'll taste</th><th scope="col">Enhance it with</th><th scope="col">Contrast it with</th></tr></thead>
+  <tbody id="t2"></tbody>
+ </table>
+ <p class="none" id="n2" hidden>Nothing here matches those filters.</p>
+
+ <p class="small">Sources: <a href="https://winefolly.com/tips/getting-started-with-food-and-wine-pairing" target="_blank" rel="noopener">Wine Folly</a>, <a href="https://winefolly.com/deep-dive/food-and-wine-pairing/" target="_blank" rel="noopener">Wine Folly on acidity</a>, <a href="https://plus.winefolly.com/tips/food-and-wine-pairing" target="_blank" rel="noopener">Wine Folly on alcohol</a>, <a href="https://wine.com/content/landing/foodwinepairs" target="_blank" rel="noopener">Wine.com</a>, <a href="https://culturecheesemag.com/?p=44478" target="_blank" rel="noopener">Culture</a></p>
+</main>
+<script>
+{
+const F=[
+ {k:"Tannic",d:"makes your mouth feel dry",w:["Cabernet Sauvignon","Malbec","Tempranillo / Rioja"],f:["Red meat","Cheese","Salty"],p:"Red meat, aged cheese, salty or savory food",y:"Fat and protein soften the tannin and bring out the fruit.",a:"Bitter greens, sweet or lemony sauces"},
+ {k:"Acidic",d:"tastes tart",w:["Sauvignon Blanc","Pinot Noir","Prosecco / sparkling"],f:["Creamy or rich","Cheese","Fish"],p:"Fatty, rich or creamy food, tangy cheese",y:"Acidity cuts through fat.",a:"Food that's more sour than the wine"},
+ {k:"Sweet",d:"",w:["Riesling","Sauternes","Port"],f:["Spicy","Salty","Cheese","Sweet"],p:"Spicy food, salty blue cheese, dessert",y:"Sweetness tames heat and balances salt.",a:"Dessert that's sweeter than the wine"},
+ {k:"Bubbly",d:"",w:["Prosecco / sparkling"],f:["Salty","Fried","Cheese"],p:"Salty, fried or crunchy snacks, hard cheese",y:"Bubbles cut through salt and fat.",a:"Very sweet desserts with a dry sparkling wine"},
+ {k:"Full-bodied",d:"heavy, high in alcohol",w:["Cabernet Sauvignon","Malbec","Chardonnay","Port"],f:["Creamy or rich","Red meat"],p:"Rich, fatty dishes",y:"Alcohol cuts through fat, the same way acidity does.",a:"Light, delicate food it will overpower"}
+];
+const N=[
+ {w:"Cabernet Sauvignon",t:"Blackcurrant, black cherry, cedar, tobacco",e:"Black pepper, rosemary, smoke, dark chocolate",c:"Salty aged cheese"},
+ {w:"Malbec",t:"Plum, blackberry, cocoa, violet",e:"Smoked paprika, cumin, blackberry jam",c:"Sharp cheddar"},
+ {w:"Tempranillo / Rioja",t:"Cherry, dried fig, leather, vanilla",e:"Black pepper, rosemary, mushroom, smoke, fig, cured pork",c:"Nutty Manchego"},
+ {w:"Pinot Noir",t:"Cherry, raspberry, mushroom, earth",e:"Mushrooms, thyme, cherry spread, duck",c:"Creamy Brie"},
+ {w:"Beaujolais",t:"Red berries, cranberry, violet",e:"Cranberry, raspberry, roast turkey",c:"Salty feta"},
+ {w:"Chardonnay",t:"Apple, butter, vanilla, toast",e:"Butter, cream sauces, roasted nuts",c:"Tart apricot spread"},
+ {w:"Sauvignon Blanc",t:"Grapefruit, lime, cut grass, green pepper",e:"Dill, basil, citrus, green vegetables",c:"Rich smoked salmon"},
+ {w:"Prosecco / sparkling",t:"Green apple, pear, honeysuckle",e:"Pear, honey, fresh fruit",c:"Salty prosciutto, Parmesan"},
+ {w:"Sauternes",t:"Honey, apricot, marmalade",e:"Honey, dried apricot, walnuts",c:"Salty blue cheese"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=id=>document.getElementById(id);
+const fill=(s,all,items)=>{s.innerHTML='<option value="">'+all+'</option>'+items.map(v=>'<option>'+esc(v)+'</option>').join("")};
+const wines=[...new Set([...N.map(n=>n.w),...F.flatMap(f=>f.w)])];
+fill(el("fs"),"Any kind",F.map(f=>f.k));
+fill(el("fw"),"Any wine",wines);
+fill(el("ff"),"Anything",["Red meat","Cheese","Salty","Fried","Spicy","Creamy or rich","Fish","Sweet"]);
+const kinds=w=>F.filter(f=>f.w.includes(w)).map(f=>f.k);
+const draw=()=>{
+ const s=el("fs").value,w=el("fw").value,f=el("ff").value;
+ const r1=F.filter(r=>(!s||r.k===s)&&(!w||r.w.includes(w))&&(!f||r.f.includes(f)));
+ const ok=new Set(F.filter(r=>(!s||r.k===s)&&(!f||r.f.includes(f))).flatMap(r=>r.w));
+ const r2=N.filter(n=>(!w||n.w===w)&&((!s&&!f)||ok.has(n.w)));
+ el("t1").innerHTML=r1.map(r=>'<tr><td>'+esc(r.k)+(r.d?' <small>'+esc(r.d)+'</small>':'')+'<small>'+esc(r.w.join(", "))+'</small></td><td data-l="Pair it with">'+esc(r.p)+'</td><td data-l="Why">'+esc(r.y)+'</td><td data-l="Avoid">'+esc(r.a)+'</td></tr>').join("");
+ el("t2").innerHTML=r2.map(n=>'<tr><td>'+esc(n.w)+'</td><td data-l="Tastes like">'+esc(n.t)+'</td><td data-l="Enhance with">'+esc(n.e)+'</td><td data-l="Contrast with">'+esc(n.c)+'</td></tr>').join("");
+ el("n1").hidden=r1.length>0;el("n2").hidden=r2.length>0;
+ el("clear").hidden=!(s||w||f);
+};
+["fs","fw","ff"].forEach(id=>el(id).addEventListener("change",draw));
+el("clear").addEventListener("click",()=>{["fs","fw","ff"].forEach(id=>el(id).value="");draw()});
+draw();
+}
+</script>
+</body>
+</html>
