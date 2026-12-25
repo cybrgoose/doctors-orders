@@ -25,47 +25,59 @@ a:focus-visible,button:focus-visible,select:focus-visible,.track:focus-visible{o
 
 <style>
 body{background:var(--bg)}
-.rxwrap{padding-block:32px 4px}
-.rx{max-width:1000px;margin:0 auto;background:#fbfaf7;color:#3d3d3d;font-family:Enriqueta,Georgia,serif;padding:12px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-.5deg)}
-.rx-in{border:2px solid #4a4a4a;padding:18px 28px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"title body" "fields body" "fields sig";column-gap:40px;align-items:start}
-.rx-title{grid-area:title}.rx-grid{grid-area:fields}.rx-body{grid-area:body}.sig{grid-area:sig}
-.rx-title{font-size:clamp(34px,6vw,48px);line-height:1;margin:0 0 10px;color:#4a4a4a;font-weight:400}
-.rx-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end}
-.rx-mark{font-family:"Times New Roman",Times,serif;color:#a5232b;font-size:96px;line-height:.75;font-weight:700;grid-row:span 2;letter-spacing:-.06em}
+/* shared header */
+.top{background:linear-gradient(180deg,#5e1a26 0%,#3d1119 100%);border-bottom:2px solid #b89b6a;padding-bottom:34px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid rgba(239,230,214,.18)}
+.brand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:22px;color:#efe6d6;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{color:#e3cfa6;text-decoration:none;font-size:17px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a[aria-current]{color:#efe6d6;border-bottom-color:#b89b6a}
+.nav a:hover{color:#efe6d6}
+.top a:focus-visible{outline:2px solid #efe6d6;outline-offset:3px}
+.rx{max-width:1000px;margin:30px auto 0;background:#f3ead8;color:#4a3a3c;font-family:Enriqueta,Georgia,serif;padding:12px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.rx-in{border:2px solid #5e1a26;padding:18px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px;align-items:start}
+.rx-title{font-size:clamp(30px,5vw,42px);line-height:1;margin:0 0 10px;color:#4a3a3c;font-weight:400}
+.rx-mark{font-family:"Times New Roman",Times,serif;color:#5e1a26;font-size:96px;line-height:.75;font-weight:700;letter-spacing:-.06em}
 .rx-mark sub{font-size:.62em;vertical-align:-.3em;margin-left:-.1em}
+.hand{font-family:Caveat,cursive;color:#5e1a26}
+.rx a{color:#5e1a26;font-weight:600}
+.rx a:focus-visible{outline:2px solid #5e1a26;outline-offset:3px}
+@media(max-width:760px){.rx-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rx-in{padding:14px 16px 16px}.rx-mark{font-size:72px}.top{padding-bottom:26px}}
+.rx-left{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end}
+.rx-left .rx-title{grid-column:1/-1}
+.rx-left .rx-mark{grid-row:span 3}
 .fld{display:flex;align-items:baseline;gap:10px;font-size:20px}
-.fld+.fld{margin-top:4px}
-.fill{flex:1;border-bottom:1.5px solid #4a4a4a;font-family:Caveat,cursive;font-size:28px;color:#1f3a8a;line-height:1.1;padding-left:6px;min-width:0}
-.row2{display:flex;flex-direction:column;gap:4px}
-.row2 .fld{flex:1}
-.rx-body{padding:4px 0 0}
-.rx-body h1{font-family:Caveat,cursive;color:#1f3a8a;font-size:clamp(46px,8vw,64px);line-height:1;font-weight:700}
-.rx-body p{font-family:Caveat,cursive;color:#1f3a8a;font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:8px 0 0}
-.rx-body a{color:#a5232b;font-family:Enriqueta,Georgia,serif;font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px}
-.rx-body a:focus-visible{outline:2px solid #a5232b;outline-offset:3px}
-.sig{border-top:1.5px solid #4a4a4a;margin:44px 0 0;padding-top:4px;text-align:center;font-size:18px;position:relative}
-.sig b{position:absolute;left:0;right:0;bottom:100%;font-family:Caveat,cursive;font-size:32px;font-weight:700;color:#1f3a8a;line-height:1.2}
-@media(max-width:760px){.rx-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "fields" "body" "sig"}.rx-body{padding-top:18px}}
-@media(max-width:520px){.rx-in{padding:14px 16px 16px}.rx-mark{font-size:72px}.row2{flex-direction:column;gap:4px}.sig{margin-inline:6px}}
+.fill{flex:1;border-bottom:1.5px solid #8a7072;font-size:28px;line-height:1.1;padding-left:6px;min-width:0}
+.rx-body h1{font-family:Caveat,cursive;color:#5e1a26;font-size:clamp(46px,8vw,64px);line-height:1;font-weight:700;margin:0}
+.rx-body p{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:8px 0 0}
+.rx-body a{font-size:18px;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px}
+.sig{border-top:1.5px solid #8a7072;margin:44px 0 0;padding-top:4px;text-align:center;font-size:18px;position:relative}
+.sig b{position:absolute;left:0;right:0;bottom:100%;font-size:32px;font-weight:700;line-height:1.2}
+@media(max-width:760px){.rx-body{padding-top:18px}}
 .pick{margin-top:34px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pick label{font-weight:600}
 .pick select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:0 40px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b89b6a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
 </style>
-<header class="wrap rxwrap">
- <div class="rx">
-  <div class="rx-in">
-   <p class="rx-title">Prescription</p>
-   <div class="rx-grid">
-    <span class="rx-mark" aria-hidden="true">R<sub>x</sub></span>
-    <div class="fld">Name <span class="fill">Dad</span></div>
-    <div class="row2"><div class="fld">Refills <span class="fill">Unlimited</span></div><div class="fld">Date <span class="fill">12/25/2026</span></div></div>
+<header class="top">
+ <div class="wrap bar"><a class="brand" href="index.html">A Glass a Day</a><nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">The wines</a><a href="chart.html">Read Before Pouring</a></nav></div>
+ <div class="wrap">
+  <div class="rx">
+   <div class="rx-in">
+    <div class="rx-left">
+     <p class="rx-title">Prescription</p>
+     <span class="rx-mark" aria-hidden="true">R<sub>x</sub></span>
+     <div class="fld">Name <span class="fill hand">Dad</span></div>
+     <div class="fld">Refills <span class="fill hand">Unlimited</span></div>
+     <div class="fld">Date <span class="fill hand">12/25/2026</span></div>
+    </div>
+    <div class="rx-body">
+     <h1>A Glass a Day</h1>
+     <p class="hand">Take one glass of wine with food. Repeat as needed.</p>
+     <a href="chart.html">Read Before Pouring <span aria-hidden="true">&rarr;</span></a>
+     <div class="sig"><b class="hand">Dr. Gus</b>(Signature)</div>
+    </div>
    </div>
-   <div class="rx-body">
-    <h1>A Glass a Day</h1>
-    <p>Take one glass of wine with food. Repeat as needed.</p>
-    <a href="chart.html">Read Before Pouring <span aria-hidden="true">&rarr;</span></a>
-   </div>
-   <div class="sig"><b>Dr. Gus</b>(Signature)</div>
   </div>
  </div>
 </header>
