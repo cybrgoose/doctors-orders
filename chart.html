@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Two wine pairing tables with filters. One pairs by what the wine is like (tannic, acidic, sweet, bubbly, full-bodied): what to pair it with, why, and what to avoid. The other lists each wine's flavor notes and what to enhance or contrast them with. Filter by kind of wine, by wine, or by what you're eating.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Enriqueta:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#140c0e;--card:#1d1215;--line:#3a2a2c;--ink:#efe6d6;--soft:#b3a594;--acc:#b89b6a}
 *{box-sizing:border-box;min-width:0}
@@ -19,19 +19,34 @@ a{color:var(--acc);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,18px)}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:24px}
-.rx{background:#f3ead8;color:#2a1a1c;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.rx-top{background:#5e1a26;color:#f3ead8}
-.rx-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;font-size:16px;letter-spacing:.04em}
-.rx-top b{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-style:italic;font-weight:600;letter-spacing:0}
-.rx-body{padding-block:10px 26px;display:grid;gap:12px;justify-items:start}
-.rx h1{color:#2a1a1c}
-.rx .back{color:#5e1a26;margin-top:0}
-.rx a:focus-visible{outline-color:#5e1a26}
-.dose{width:100%;max-width:640px;border:2px solid #2a1a1c;border-radius:4px;padding:14px 18px;background:#fbf6ea}
-.dose-h{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#5e1a26;font-weight:600;border-bottom:1px dashed #c9b9a0;padding-bottom:6px}
-.dose ol{margin:10px 0 0;padding-left:22px;display:grid;gap:4px;font-size:20px}
-.dose .srcline{color:#5a4446}
+/* shared header */
+.top{background:linear-gradient(180deg,#5e1a26 0%,#3d1119 100%);border-bottom:2px solid #b89b6a;padding-bottom:34px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid rgba(239,230,214,.18)}
+.brand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:22px;color:#efe6d6;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{color:#e3cfa6;text-decoration:none;font-size:17px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a[aria-current]{color:#efe6d6;border-bottom-color:#b89b6a}
+.nav a:hover{color:#efe6d6}
+.top a:focus-visible{outline:2px solid #efe6d6;outline-offset:3px}
+.rx{max-width:1000px;margin:30px auto 0;background:#f3ead8;color:#4a3a3c;font-family:Enriqueta,Georgia,serif;padding:12px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.rx-in{border:2px solid #5e1a26;padding:18px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px;align-items:start}
+.rx-title{font-size:clamp(30px,5vw,42px);line-height:1;margin:0 0 10px;color:#4a3a3c;font-weight:400}
+.rx-mark{font-family:"Times New Roman",Times,serif;color:#5e1a26;font-size:96px;line-height:.75;font-weight:700;letter-spacing:-.06em}
+.rx-mark sub{font-size:.62em;vertical-align:-.3em;margin-left:-.1em}
+.hand{font-family:Caveat,cursive;color:#5e1a26}
+.rx a{color:#5e1a26;font-weight:600}
+.rx a:focus-visible{outline:2px solid #5e1a26;outline-offset:3px}
+@media(max-width:760px){.rx-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rx-in{padding:14px 16px 16px}.rx-mark{font-size:72px}.top{padding-bottom:26px}}
+.rx-left{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.rx-left .rx-title{grid-column:1/-1}
+.rx h1{font-family:Caveat,cursive;color:#5e1a26;font-size:clamp(40px,5vw,52px);line-height:1;font-weight:700;margin:0}
+.rx-sub{font-size:17px;margin:10px 0 0}
+.dose-h{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#5e1a26;font-weight:600;border-bottom:1px dashed #b8a48a;padding-bottom:6px;margin:0}
+.dose ol{margin:10px 0 0;padding-left:26px;display:grid;gap:6px;font-size:26px;line-height:1.2}
+.dose .srcline{color:#6a5456;font-family:"EB Garamond",Georgia,serif;font-size:15px}
+.dose .srcline a{font-weight:400}
+@media(max-width:760px){.dose{margin-top:20px}}
 
 .srcline{font-size:15px;color:var(--soft);margin:10px 0 0}
 .srcline a{color:inherit}
@@ -57,22 +72,23 @@ td small{display:block;font-weight:400;font-style:italic;color:var(--soft);font-
 }
 .small{font-size:15px;color:var(--soft);margin:32px 0 56px}
 .small a{color:inherit}
+.info{padding-top:28px}
+.info h1{font-family:"Playfair Display",Georgia,serif;color:#efe6d6;font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0}
+.info ol{margin:14px 0 0;padding-left:24px;display:grid;gap:4px;font-size:20px;color:#efe6d6;max-width:640px}
+.info .srcline{color:#d9c7ad;margin-top:10px}
+.info .srcline a{color:#e3cfa6}
 </style>
 </head>
 <body>
-<header class="rx">
- <div class="rx-top"><div class="wrap"><b>Rx</b><span>Patient information</span></div></div>
- <div class="wrap rx-body">
-  <a class="back" href="index.html"><span aria-hidden="true">&larr;</span> Back to the wines</a>
+<header class="top">
+ <div class="wrap bar"><a class="brand" href="index.html">A Glass a Day</a><nav class="nav" aria-label="Pages"><a href="index.html">The wines</a><a href="chart.html" aria-current="page">Read Before Pouring</a></nav></div>
+ <div class="wrap info">
   <h1>Read Before Pouring</h1>
-  <div class="dose">
-   <div class="dose-h">Directions for use</div>
-   <ol>
-    <li>Strong cheese, strong wine. Mild cheese, lighter wine.</li>
-    <li>Sweet jam goes best with a salty, aged cheese.</li>
-   </ol>
-   <p class="srcline">Sources: <a href="https://winefolly.com/tips/wine-cheese-pairing-ideas" target="_blank" rel="noopener">Wine Folly</a>, <a href="https://www.cliffamily.com/blogs/entertaining/how-to-build-a-wine-cheese-jam-board" target="_blank" rel="noopener">Clif Family</a></p>
-  </div>
+  <ol>
+   <li>Strong cheese, strong wine. Mild cheese, lighter wine.</li>
+   <li>Sweet jam goes best with a salty, aged cheese.</li>
+  </ol>
+  <p class="srcline">Sources: <a href="https://winefolly.com/tips/wine-cheese-pairing-ideas" target="_blank" rel="noopener">Wine Folly</a>, <a href="https://www.cliffamily.com/blogs/entertaining/how-to-build-a-wine-cheese-jam-board" target="_blank" rel="noopener">Clif Family</a></p>
  </div>
 </header>
 <div class="wrap">
